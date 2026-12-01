@@ -51,6 +51,8 @@ warmup 30 次不计入稳定态统计，且重置全部 history/previous action�
 
 `pytest tests`：q/dq/gyro/noise NaN/Inf、零 quaternion、错误形状、Fortran 布局、循环播放、LPF、无效 motion FPS/quaternion，以及默认硬件入口拒绝。硬件拒绝用非交互进程测试，不会打开实机 DDS。
 
+完成安装、资源准备和编译后，安全测试会自行生成固定输入，不依赖旧的 `reports/raw/parity_cuda_inputs.npz`，可在新 checkout 上直接执行。完整 numerical parity 仍由 `parity.py` 独立生成并保存共同输入 fixture。
+
 checkpoint 来源测试覆盖三类实际模型路径被替换时的拒绝、旧软链接与官方文件的相同性，以及错误 checkpoint 配置在 DDS 仿真子进程启动前被拒绝。不能仅凭 vendor 内另有一份正确模型，就放过配置选中的其他文件。
 
 `test_motion_profile.py` 验证完整动作准备器拒绝硬件配置，并验证原生 C++ 实机入口在 DDS 初始化和终端确认之前拒绝 `sim_full_motion: true`，即使同时提供 `--hardware-arm`。

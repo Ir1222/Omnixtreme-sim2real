@@ -12,8 +12,16 @@ def invoke(data,tmp_path,config=None):
 
 @pytest.fixture
 def fixture():
-    with np.load(ROOT/'reports/raw/parity_cuda_inputs.npz') as d:
-        return {k:np.ascontiguousarray(d[k][:2]) for k in ['q','dq','quat','omega','initial_noise','gyro_noise']}
+    # Safety tests must also run before parity.py on a fresh checkout. Build
+    # finite, reproducible inputs here instead of relying on a previous report.
+    cfg=yaml.safe_load((ROOT/'configs/x86_cpu.yaml').read_text())
+    q=np.asarray(cfg['FSM']['FixStand']['qs'][-1],dtype=np.float32)
+    rng=np.random.default_rng(82919)
+    return dict(q=np.tile(q,(2,1)),dq=np.zeros((2,29),np.float32),
+        quat=np.tile(np.array([1,0,0,0],np.float32),(2,1)),
+        omega=np.zeros((2,3),np.float32),
+        initial_noise=rng.standard_normal((2,29)).astype(np.float32),
+        gyro_noise=rng.uniform(-.1,.1,(2,3)).astype(np.float32))
 
 @pytest.mark.parametrize('key,value',[('q',np.nan),('dq',np.inf),('omega',np.nan),('initial_noise',np.inf),('gyro_noise',np.nan)])
 def test_nonfinite_never_returns_targets(fixture,tmp_path,key,value):
