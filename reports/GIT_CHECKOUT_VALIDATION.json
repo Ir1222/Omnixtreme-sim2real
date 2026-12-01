@@ -1,0 +1,162 @@
+{
+  "recorded_at": "2026-12-01T18:45:26.251796+08:00",
+  "tested_commit": "2d667a899fc31517ba2be46b094bf2f1e743ad6b",
+  "source": "fresh local Git clone of the committed publication tree",
+  "dependencies": "Reused existing pinned vendor repositories and Python environment; did not reinstall dependencies or redownload models",
+  "preparation": [
+    "verified all pinned upstream commits",
+    "generated runtime params and deterministic noise",
+    "verified original motion SHA256",
+    "selected original quiet excerpt",
+    "generated simulation sensor overlay",
+    "built all C++ targets from source"
+  ],
+  "pytest_passed": 19,
+  "ctest_passed": 1,
+  "cuda_parity_passed": true,
+  "cuda_parity_checks": {
+    "real_obs": {
+      "shape": [
+        250,
+        90
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 1.4483473478321685e-06,
+      "pass_": true
+    },
+    "command_obs": {
+      "shape": [
+        250,
+        64
+      ],
+      "max_abs": 5.21540641784668e-07,
+      "mean_abs": 8.321421773871407e-09,
+      "pass_": true
+    },
+    "history": {
+      "shape": [
+        250,
+        1350
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 1.4447225566982524e-06,
+      "pass_": true
+    },
+    "fk_pos": {
+      "shape": [
+        250,
+        3
+      ],
+      "max_abs": 6.51925802230835e-09,
+      "mean_abs": 6.643046113197215e-10,
+      "pass_": true
+    },
+    "fk_rot": {
+      "shape": [
+        250,
+        4
+      ],
+      "max_abs": 1.7881393432617188e-07,
+      "mean_abs": 2.212325078687627e-08,
+      "pass_": true
+    },
+    "base": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 4.495681878324831e-06,
+      "pass_": true
+    },
+    "residual_obs": {
+      "shape": [
+        250,
+        183
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 1.4247350463847397e-06,
+      "pass_": true
+    },
+    "residual": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.00042629241943359375,
+      "mean_abs": 2.7380128813092597e-06,
+      "pass_": true
+    },
+    "action": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.000705718994140625,
+      "mean_abs": 4.478866685531102e-06,
+      "pass_": true
+    },
+    "scaled": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.0002493858337402344,
+      "mean_abs": 1.4251941138354596e-06,
+      "pass_": true
+    },
+    "target": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.00010085105895996094,
+      "mean_abs": 5.250208232610021e-07,
+      "pass_": true
+    }
+  },
+  "dds_motion_smoke": {
+    "scene": "official",
+    "profile": "full official motion prefix; simulation only",
+    "frames": 500,
+    "completed": true,
+    "execution_and_parity_passed": true,
+    "online_target_max_abs": 5.9604644775390625e-06,
+    "latency_ms": {
+      "FK": {
+        "n": 500,
+        "mean": 0.69997239112854,
+        "p95": 1.045128583908081,
+        "p99": 1.2660908699035645,
+        "max": 2.6968109607696533,
+        "over_20ms": 0
+      },
+      "Base": {
+        "n": 500,
+        "mean": 1.0798193216323853,
+        "p95": 1.3628926277160645,
+        "p99": 1.7347136735916138,
+        "max": 1.8872319459915161,
+        "over_20ms": 0
+      },
+      "Residual": {
+        "n": 500,
+        "mean": 0.08043887466192245,
+        "p95": 0.13239742815494537,
+        "p99": 0.17694638669490814,
+        "max": 0.19333599507808685,
+        "over_20ms": 0
+      },
+      "control_cycle": {
+        "n": 500,
+        "mean": 1.8703778982162476,
+        "p95": 2.463585138320923,
+        "p99": 3.166229248046875,
+        "max": 4.2016282081604,
+        "over_20ms": 0
+      }
+    },
+    "dynamic_tracking_certified": false
+  },
+  "hardware_connected": false
+}
