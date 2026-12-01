@@ -1,0 +1,237 @@
+--- vendor/unitree_cpp_deploy/deploy/include/FSM/CtrlFSM.h
++++ include/FSM/CtrlFSM.h
+@@ -1,196 +1,45 @@
+-// Copyright (c) 2025, Unitree Robotics Co., Ltd.
+-// All rights reserved.
+-
+ #pragma once
+-
+-#include <unitree/common/thread/recurrent_thread.hpp>
+-#include "BaseState.h"
+-#include "FSMState.h"
+-#include <spdlog/spdlog.h>
+-#include <yaml-cpp/yaml.h>
+-#include <atomic>
+-#include <string>
+-
+-class CtrlFSM
+-{
++// Adapted from unitree_cpp_deploy CtrlFSM: same registry and states, single
++// scheduling owner, fault priority before publication, no destructor/thread race.
++#include "FSM/FSMState.h"
++class CtrlFSM {
+ public:
+-    CtrlFSM(std::shared_ptr<BaseState> initstate)
+-    {
+-        // Initialize FSM states
+-        states.push_back(std::move(initstate));
++  explicit CtrlFSM(YAML::Node cfg) {
++    for(auto item:cfg["_"]) FSMStringMap.insert({item.second["id"].as<int>(),item.first.as<std::string>()});
++    for(auto item:cfg["_"]) {
++      auto name=item.first.as<std::string>();
++      auto type=item.second["type"]?item.second["type"].as<std::string>():name;
++      states.push_back(getFsmMap().at("State_"+type)(item.second["id"].as<int>(),name));
+     }
+-
+-    CtrlFSM(YAML::Node cfg)
+-    {
+-        auto fsms = cfg["_"]; // enabled FSMs
+-
+-        // register FSM string map; used for state transition
+-        for (auto it = fsms.begin(); it != fsms.end(); ++it)
+-        {
+-            std::string fsm_name = it->first.as<std::string>();
+-            int id = it->second["id"].as<int>();
+-            FSMStringMap.insert({id, fsm_name});
+-        }
+-
+-        // Initialize FSM states
+-        for (auto it = fsms.begin(); it != fsms.end(); ++it)
+-        {
+-            std::string fsm_name = it->first.as<std::string>();
+-            int id = it->second["id"].as<int>();
+-            std::string fsm_type = it->second["type"] ? it->second["type"].as<std::string>() : fsm_name;
+-            auto fsm_class = getFsmMap().find("State_" + fsm_type);
+-            if (fsm_class == getFsmMap().end())
+-            {
+-                throw std::runtime_error("FSM: Unknown FSM type " + fsm_type);
+-            }
+-            auto state_instance = fsm_class->second(id, fsm_name);
+-            add(state_instance);
+-        }
++    currentState=states.front(); currentState->enter(); entered_ns_=steady_ns();
++  }
++  void requestState(const std::string& name) {requested_=FSMStringMap.right.at(name);}
++  void tick() {
++    currentState->pre_run();
++    int next=requested_; requested_=0;
++    if(FSMState::lowstate->isTimeout() || FSMState::lowstate->invalid) FSMState::fault=true;
++    // L2+B is a latched software emergency stop, independent of current state.
++    if(FSMState::lowstate->joystick.LT.pressed && FSMState::lowstate->joystick.B.pressed) FSMState::fault=true;
++    if(FSMState::fault) next=FSMStringMap.right.at("Passive");
++    else if(!next) for(auto& check:currentState->registered_checks) if(check.first()) {next=check.second;break;}
++    if(!FSMState::fault && next==FSMStringMap.right.at("OmniXtreme") && param::config["deployment"]["mode"].as<std::string>()=="hardware") {
++      bool ready=currentState->getStateString()=="FixStand" && steady_ns()-entered_ns_>=3000000000LL;
++      auto target=param::config["FSM"]["FixStand"]["qs"].as<std::vector<std::vector<float>>>().back();
++      for(size_t i=0;i<29;++i) ready=ready && std::abs(FSMState::lowstate->msg_.motor_state()[i].q()-target[i])<.25f && std::abs(FSMState::lowstate->msg_.motor_state()[i].dq())<1.f;
++      if(!ready) {spdlog::warn("OmniXtreme entry refused: complete FixStand and reach the reference start pose first");next=0;}
+     }
+-
+-    void start()
+-    {
+-        // Start From State_Passive
+-        currentState = states[0];
+-        currentState->enter();
+-
+-        fsm_thread_ = std::make_shared<unitree::common::RecurrentThread>(
+-            "FSM", 0, this->dt * 1e6, &CtrlFSM::run_, this);
+-        spdlog::info("FSM: Start {}", currentState->getStateString());
++    if(next && next!=currentState->getState()) for(auto& s:states) if(s->isState(next)) {
++      currentState->exit(); currentState=s; currentState->enter();entered_ns_=steady_ns();
++      spdlog::info("FSM -> {}",currentState->getStateString()); break;
+     }
+-
+-    void add(std::shared_ptr<BaseState> state)
+-    {
+-        for (auto &s : states)
+-        {
+-            if (s->isState(state->getState()))
+-            {
+-                spdlog::error("FSM: State_{} already exists", state->getStateString());
+-                std::exit(0);
+-            }
+-        }
+-
+-        states.push_back(std::move(state));
+-    }
+-
+-    void requestState(const std::string &state_name)
+-    {
+-        if (!FSMStringMap.right.count(state_name))
+-        {
+-            spdlog::warn("FSM: requested state {} not found", state_name);
+-            return;
+-        }
+-
+-        externalNextStateMode.store(
+-            FSMStringMap.right.at(state_name),
+-            std::memory_order_relaxed);
+-    }
+-
+-    ~CtrlFSM()
+-    {
+-        states.clear();
+-    }
+-
+-    std::vector<std::shared_ptr<BaseState>> states;
+-
++    if(FSMState::fault) FSMState::damping(); else currentState->run();
++    currentState->post_run();
++  }
++  std::string current() const {return currentState->getStateString();}
++  void stop() {currentState->exit(); FSMState::damping(); FSMState::lowcmd->unlockAndPublish();}
++  std::vector<std::shared_ptr<BaseState>> states;
+ private:
+-    const double dt = 0.001;
+-
+-    void run_()
+-    {
+-        currentState->pre_run();
+-        currentState->run();
+-        currentState->post_run();
+-
+-        // Check if need to change state
+-        int nextStateMode = 0;
+-
+-        // Keyboard state transitions (priority, no joystick needed)
+-        if (FSMState::keyboard && FSMState::keyboard->on_pressed)
+-        {
+-            auto key = FSMState::keyboard->key();
+-            if (key == "1")
+-                nextStateMode = FSMStringMap.right.at("Passive");
+-            else if (key == "2")
+-                nextStateMode = FSMStringMap.right.at("FixStand");
+-            else if (key == "3")
+-                nextStateMode = FSMStringMap.right.at("Velocity_Up");
+-            else if (key == "4")
+-                nextStateMode = FSMStringMap.right.at("Velocity_Down");
+-            else if (key == "5")
+-                nextStateMode = FSMStringMap.right.at("Velocity_Left");
+-            else if (key == "6")
+-                nextStateMode = FSMStringMap.right.at("Velocity_Right");
+-            else if (key == "7")
+-                nextStateMode = FSMStringMap.right.at("Velocity_SlipDog");
+-            else if (key == "8")
+-                nextStateMode = FSMStringMap.right.at("Velocity_Dreamwaq");
+-        }
+-
+-        // External automatic terrain-based transition
+-
+-            
+-
+-        if (nextStateMode == 0)
+-        {
+-            for (int i(0); i < currentState->registered_checks.size(); i++)
+-            {
+-                if (currentState->registered_checks[i].first())
+-                {
+-                    nextStateMode = currentState->registered_checks[i].second;
+-                    break;
+-                }
+-            }
+-        }
+-
+-        // External automatic terrain-based transition
+-        if (nextStateMode == 0)
+-        {
+-            int requested = externalNextStateMode.exchange(0, std::memory_order_relaxed);
+-
+-            if (requested != 0)
+-            {
+-                int current_mode = currentState->getState();
+-
+-                std::string current_name = currentState->getStateString();
+-                std::string target_name = FSMStringMap.left.at(requested);
+-
+-                bool current_is_rl = current_name.rfind("Velocity_", 0) == 0;
+-                bool target_is_rl = target_name.rfind("Velocity_", 0) == 0;
+-                bool different_state = requested != current_mode;
+-
+-                if (current_is_rl && target_is_rl && different_state)
+-                {
+-                    spdlog::info("Auto terrain switch: {} -> {}", current_name, target_name);
+-                    nextStateMode = requested;
+-                }
+-                else
+-                {
+-                    spdlog::info(
+-                        "Ignore auto terrain switch: current={}, target={}",
+-                        current_name,
+-                        target_name);
+-                }
+-            }
+-        }
+-
+-        if (nextStateMode != 0 && !currentState->isState(nextStateMode))
+-        {
+-            for (auto &state : states)
+-            {
+-                if (state->isState(nextStateMode))
+-                {
+-                    spdlog::info("FSM: Change state from {} to {}", currentState->getStateString(), state->getStateString());
+-                    currentState->exit();
+-                    currentState = state;
+-                    currentState->enter();
+-                    break;
+-                }
+-            }
+-        }
+-    }
+-
+-    std::shared_ptr<BaseState> currentState;
+-    unitree::common::RecurrentThreadPtr fsm_thread_;
+-    std::atomic<int> externalNextStateMode{0};
+-};+  int requested_=0;
++  int64_t entered_ns_=0;
++  std::shared_ptr<BaseState> currentState;
++};

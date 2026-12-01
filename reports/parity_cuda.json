@@ -1,0 +1,187 @@
+{
+  "passed": true,
+  "provider": "cuda",
+  "tolerance": {
+    "atol": 0.0002,
+    "rtol": 0.0002
+  },
+  "fixture_file": "/home/han/pyx/omnixtreme_deploy/reports/raw/parity_cuda_inputs.npz",
+  "fixture_sha256": "40ce6490d356edfc853e03b8adb17ad2d4277ac41f87f4b7d9b0d82c02fad69d",
+  "motion_sha256": "15d41f34be88d9027b23a3902970cab366277394701db1ba168a03686504cef9",
+  "metadata": {
+    "python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "onnxruntime": "1.22.0",
+    "mujoco": "3.8.1",
+    "driver": "580.178.04",
+    "architecture": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "models": {
+      "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+      "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+      "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+    }
+  },
+  "checkpoint_provenance": {
+    "verified": true,
+    "repository": "https://github.com/Perkins729/OmniXtreme.git",
+    "commit": "6f2716d1b1d1132d513d86beb2193f5b18f11fcd",
+    "checkpoints": {
+      "base_model": {
+        "file": "base_policy_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx",
+        "sha256": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+        "bytes": 101872427
+      },
+      "residual_model": {
+        "file": "residual_policy.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx",
+        "sha256": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85",
+        "bytes": 3555934
+      },
+      "fk_model": {
+        "file": "fk_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx",
+        "sha256": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+        "bytes": 40618
+      }
+    }
+  },
+  "checks": {
+    "real_obs": {
+      "shape": [
+        250,
+        90
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 1.4483473478321685e-06,
+      "pass_": true
+    },
+    "command_obs": {
+      "shape": [
+        250,
+        64
+      ],
+      "max_abs": 5.21540641784668e-07,
+      "mean_abs": 8.321421773871407e-09,
+      "pass_": true
+    },
+    "history": {
+      "shape": [
+        250,
+        1350
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 1.4447225566982524e-06,
+      "pass_": true
+    },
+    "fk_pos": {
+      "shape": [
+        250,
+        3
+      ],
+      "max_abs": 6.51925802230835e-09,
+      "mean_abs": 6.643046113197215e-10,
+      "pass_": true
+    },
+    "fk_rot": {
+      "shape": [
+        250,
+        4
+      ],
+      "max_abs": 1.7881393432617188e-07,
+      "mean_abs": 2.212325078687627e-08,
+      "pass_": true
+    },
+    "base": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 4.495681878324831e-06,
+      "pass_": true
+    },
+    "residual_obs": {
+      "shape": [
+        250,
+        183
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 1.4247350463847397e-06,
+      "pass_": true
+    },
+    "residual": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.00042629241943359375,
+      "mean_abs": 2.7380128813092597e-06,
+      "pass_": true
+    },
+    "action": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.000705718994140625,
+      "mean_abs": 4.478866685531102e-06,
+      "pass_": true
+    },
+    "scaled": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.0002493858337402344,
+      "mean_abs": 1.4251941138354596e-06,
+      "pass_": true
+    },
+    "target": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.00010085105895996094,
+      "mean_abs": 5.250208232610021e-07,
+      "pass_": true
+    }
+  },
+  "latency_ms": {
+    "FK": {
+      "n": 250,
+      "mean": 0.3580513596534729,
+      "p95": 0.40121400356292725,
+      "p99": 0.4284871220588684,
+      "max": 0.5789080262184143,
+      "over_20ms": 0
+    },
+    "Base": {
+      "n": 250,
+      "mean": 0.9077702164649963,
+      "p95": 0.9403889179229736,
+      "p99": 0.9597876667976379,
+      "max": 1.2972949743270874,
+      "over_20ms": 0
+    },
+    "Residual": {
+      "n": 250,
+      "mean": 0.0598001629114151,
+      "p95": 0.0671916976571083,
+      "p99": 0.0759439542889595,
+      "max": 0.11538200080394745,
+      "over_20ms": 0
+    },
+    "control_cycle": {
+      "n": 250,
+      "mean": 1.3295729160308838,
+      "p95": 1.397965669631958,
+      "p99": 1.4925740957260132,
+      "max": 1.693289041519165,
+      "over_20ms": 0
+    }
+  },
+  "oracle": "Unmodified official lowlevel_state_mujoco + compute_observations; envelope extracted from official main_loop AST; identical ONNX bytes; supplied noise arrays"
+}

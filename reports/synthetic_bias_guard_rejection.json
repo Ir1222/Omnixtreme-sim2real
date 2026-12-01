@@ -1,0 +1,26 @@
+{
+  "controller_exit": 2,
+  "completed": false,
+  "model": "unitree",
+  "metadata": {
+    "python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "onnxruntime": "1.22.0",
+    "architecture": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "models": {
+      "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+      "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+      "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+    }
+  },
+  "runtime_fingerprint": "f1b2bb313fc01ec7996249b786c16664235392f6e7b31cef5a3b14b2906ea720",
+  "motion_sha256": "59bd785a6f059117bdc4f44101fa26bd095aa8e4edaa49e191812b550b40ac48",
+  "scene_sha256": "e254f11acce2ec6f6efa5bf9b15e288bbd0ca29aeeabb1e1d0fea92f65436bbf",
+  "config_sha256": "a221ee29acc1a220a2d6a0da9a4cf61428b7c2e7724c491815e60d14da6b5735",
+  "noise_sha256": "afa2d940b25c838b4642c3940f970f4a527a1967f23a69412c53ef146ef23668",
+  "controller_sha256": "3b61cd36d2daabb741842ef7f4c3bd722220d7cd0ef1bfffb834f2bff828d166",
+  "expected_frames": 1000,
+  "passed": false
+}

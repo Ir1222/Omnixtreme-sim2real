@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-01T16:09:11.128003+08:00",
+  "official_motion": {
+    "url": "https://drive.google.com/file/d/1-LXEmUfW80BXYQ0tAZx341PzY8u14Z9Q/view",
+    "path": "/home/han/pyx/omnixtreme_deploy/artifacts/official_motion_download",
+    "bytes": 13384450,
+    "sha256": "efc8f7fa86df93f00c371d3e9d7d4183d4c72e8dfd08056bd4ddea69fd6d4155",
+    "frames": 7468,
+    "fps": 50,
+    "max_abs_joint_velocity": 23.731884002685547,
+    "max_joint_excursion_rad": 4.098132133483887,
+    "reference_root_height_min": 0.06108790636062622,
+    "reference_root_height_final": 0.3120940327644348,
+    "reference_tilt_z_min": -0.9997596740722656,
+    "reference_tilt_z_final": 0.591114342212677
+  },
+  "preserved_user_run": {
+    "active_start_wall_s": 1.02005,
+    "active_end_wall_s": 6.01606,
+    "active_root_height_min": 0.779177,
+    "active_tilt_z_min": 0.999763,
+    "after_release_root_height_min": 0.433806,
+    "seconds_from_last_active_sample_to_below_0_5m": 0.5479899999999995
+  },
+  "full_cpp_report": "official_motion_full.json",
+  "full_python_report": "official_full_official.json",
+  "dynamic_tracking_certified": false,
+  "real_robot_tested": false
+}

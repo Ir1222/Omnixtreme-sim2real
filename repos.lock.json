@@ -1,0 +1,22 @@
+{
+  "OmniXtreme": {
+    "commit": "6f2716d1b1d1132d513d86beb2193f5b18f11fcd",
+    "url": "https://github.com/Perkins729/OmniXtreme.git"
+  },
+  "unitree_sdk2": {
+    "commit": "b7fec6020eb93d4c059a6edf19905e12a75a8d3d",
+    "url": "https://github.com/unitreerobotics/unitree_sdk2.git"
+  },
+  "unitree_cpp_deploy": {
+    "commit": "fd27ca1156ced9be3828cbf6c3f50d78e9665908",
+    "url": "https://github.com/lekangwan/unitree_cpp_deploy.git"
+  },
+  "unitree_mujoco": {
+    "commit": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+    "url": "https://github.com/unitreerobotics/unitree_mujoco.git"
+  },
+  "unitree_rl_lab": {
+    "commit": "4960b84732b0c2ec593dccbfe963fda1bcd7b1e3",
+    "url": "https://github.com/unitreerobotics/unitree_rl_lab.git"
+  }
+}

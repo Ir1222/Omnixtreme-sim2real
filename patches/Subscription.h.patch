@@ -1,0 +1,20 @@
+--- vendor/unitree_sdk2/include/unitree/dds_wrapper/common/Subscription.h
++++ include/unitree/dds_wrapper/common/Subscription.h
+@@ -33,8 +33,8 @@
+       sub_->InitChannel(handler);
+     } else {
+       sub_->InitChannel([this](const void *msg){
++        std::lock_guard<std::mutex> lock(mutex_);
+         last_update_time_ = std::chrono::steady_clock::now();
+-        std::lock_guard<std::mutex> lock(mutex_);
+         pre_communication();
+         msg_ = *(const MessageType*)msg;
+         post_communication();
+@@ -45,6 +45,7 @@
+   void set_timeout_ms(uint32_t timeout_ms) { timeout_ms_ = timeout_ms; }
+ 
+   bool isTimeout() {
++    std::lock_guard<std::mutex> lock(mutex_);
+     auto now = std::chrono::steady_clock::now();
+     auto elasped_time = now - last_update_time_;
+     return elasped_time > std::chrono::milliseconds(timeout_ms_);

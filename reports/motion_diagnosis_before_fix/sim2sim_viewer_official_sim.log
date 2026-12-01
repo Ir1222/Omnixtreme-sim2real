@@ -1,0 +1,4 @@
+VIEWER_READY: native MuJoCo window; read-only state snapshots
+1796110423.091614 [42] unitree_mu: selected interface "lo" is not multicast-capable: disabling multicast
+SIM_READY domain=42 interface=lo frozen_until_command=1
+VIEWER_FRAMES=399

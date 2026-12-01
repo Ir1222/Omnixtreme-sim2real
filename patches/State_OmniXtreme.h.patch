@@ -1,0 +1,50 @@
+--- vendor/unitree_cpp_deploy/deploy/robots/g1/include/State_OmniXtreme.h
++++ include/State_OmniXtreme.h
+@@ -24,8 +24,27 @@
+ class State_OmniXtreme : public FSMState
+ {
+ public:
+-    State_OmniXtreme(int state_mode, std::string state_string);
++    State_OmniXtreme(int state_mode, std::string state_string, std::shared_ptr<isaaclab::Articulation> robot = nullptr);
+ 
++    struct Snapshot {
++        std::array<float,29> q{}, dq{}, noise{};
++        std::array<float,4> quat{1,0,0,0};
++        std::array<float,3> omega{}, gyro_noise{};
++    };
++    struct Result {
++        std::vector<float> real, command, history, fk_pos, fk_rot, residual_obs;
++        std::vector<float> base, residual, action, scaled, target, tau_ff;
++        std::array<double,4> latency_ms{};
++        double start_ms=0;
++    };
++    Result step(const Snapshot& state, std::size_t frame);
++    void reset_replay();
++    void warmup();
++    void save_trace(const std::string& path) const;
++    bool finished() const { return finished_.load(); }
++    bool worker_done() const { return worker_done_.load(); }
++    void join_worker() { if(policy_thread_.joinable()) policy_thread_.join(); }
++    ~State_OmniXtreme() { exit(); join_worker(); }
+     void enter();
+     void run();
+     void exit();
+@@ -77,6 +96,18 @@
+     static std::vector<float> to_float_vector(const cnpy::NpyArray& array);
+ 
+ private:
++    std::shared_ptr<isaaclab::Articulation> injected_robot_;
++    std::array<float,29> step_noise_{};
++    std::vector<float> fk_pos_, fk_rot_;
++    std::vector<float> noise_tape_, gyro_tape_;
++    std::vector<Snapshot> trace_states_;
++    std::vector<Result> trace_results_;
++    std::atomic<bool> finished_{false}, worker_done_{true};
++    std::atomic<int64_t> target_time_ns_{0}, inference_started_ns_{0};
++    int test_stall_ms_=0;
++    bool first_step_=true, sim_friction_=false, sim_full_motion_=false;
++    double inference_deadline_ms_=20;
++    Ort::RunOptions run_options_;
+     std::filesystem::path policy_dir_;
+     YAML::Node deploy_cfg_;
+     std::unique_ptr<isaaclab::ManagerBasedRLEnv> env_;

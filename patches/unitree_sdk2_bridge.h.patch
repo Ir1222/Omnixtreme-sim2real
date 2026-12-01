@@ -1,0 +1,69 @@
+--- vendor/unitree_mujoco/simulate/src/unitree_sdk2_bridge.h
++++ sim/unitree_sdk2_bridge.h
+@@ -175,19 +175,23 @@
+     {
+         if(!mj_data_) return;
+         if(lowstate->joystick) { lowstate->joystick->update(); }
++        const bool stale=lowcmd->isTimeout();
+         // lowcmd
+         {
+             std::lock_guard<std::mutex> lock(lowcmd->mutex_);
++            auto command_copy=lowcmd->msg_;
++            bool valid=command_copy.crc()==crc32_core(reinterpret_cast<uint32_t*>(&command_copy),(sizeof(command_copy)>>2)-1);
++            for(const auto& motor:command_copy.motor_cmd()) valid=valid && std::isfinite(motor.q()) && std::isfinite(motor.dq()) && std::isfinite(motor.kp()) && std::isfinite(motor.kd()) && std::isfinite(motor.tau());
+             for(int i(0); i<num_motor_; i++) {
+                 auto & m = lowcmd->msg_.motor_cmd()[i];
+-                mj_data_->ctrl[i] = m.tau() +
++                mj_data_->ctrl[i] = stale || !valid || m.mode()==0 ? -2.0*mj_data_->sensordata[i+num_motor_] : m.tau() +
+                                     m.kp() * (m.q() - mj_data_->sensordata[i]) +
+                                     m.kd() * (m.dq() - mj_data_->sensordata[i + num_motor_]);
+             }
+         }
+ 
+         // lowstate
+-        if(lowstate->trylock()) {
++        if(publish_state_ && lowstate->trylock()) {
+             for(int i(0); i<num_motor_; i++) {
+                 lowstate->msg_.motor_state()[i].q() = mj_data_->sensordata[i];
+                 lowstate->msg_.motor_state()[i].dq() = mj_data_->sensordata[i + num_motor_];
+@@ -222,7 +226,7 @@
+                 lowstate->msg_.imu_state().accelerometer()[2] = mj_data_->sensordata[imu_acc_adr_ + 2];
+             }
+             
+-            lowstate->msg_.tick() = std::round(mj_data_->time / 1e-3);
++            static uint32_t tick=0; lowstate->msg_.tick() = ++tick;
+             lowstate->unlockAndPublish();
+         }
+         // highstate
+@@ -240,11 +244,12 @@
+             highstate->unlockAndPublish();
+         }
+         // wireless_controller
+-        if(wireless_controller->joystick) {
++        if(wireless_controller->joystick && wireless_controller->trylock()) {
+             wireless_controller->unlockAndPublish();
+         }
+     }
+ 
++    bool publish_state_=true;
+     std::unique_ptr<HighState_t> highstate;
+     std::unique_ptr<WirelessController_t> wireless_controller;
+     std::shared_ptr<LowCmd_t> lowcmd;
+@@ -265,7 +270,7 @@
+             auto* g1_lowstate = dynamic_cast<unitree::robot::g1::publisher::LowState*>(lowstate.get());
+             if (g1_lowstate) {
+                 auto scene = param::config.robot_scene.filename().string();
+-                g1_lowstate->msg_.mode_machine() = scene.find("23") != std::string::npos ? 4 : 5;
++                g1_lowstate->msg_.mode_machine() = 0 /* explicit simulation marker */;
+             }
+         }
+ 
+@@ -313,7 +318,7 @@
+         }
+ 
+         // In practice, bmsstate is sent at a low frequency; here it is sent with the main loop
+-        bmsstate->unlockAndPublish();
++        if(bmsstate->trylock()) bmsstate->unlockAndPublish();
+     }
+ 
+     using BmsState_t = unitree::robot::RealTimePublisher<unitree_hg::msg::dds_::BmsState_>;

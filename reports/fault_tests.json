@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "checks": {
+    "dds_timeout": {
+      "returncode": 1,
+      "fault_latched": true,
+      "active_commands_seen": true,
+      "damping_after_fault": true,
+      "active_samples": 513,
+      "passed": true
+    },
+    "inference_stall": {
+      "returncode": 1,
+      "fault_latched": true,
+      "active_commands_seen": true,
+      "damping_after_fault": true,
+      "active_samples": 50,
+      "passed": true
+    }
+  },
+  "controller_sha256": "3d790d75ead407a36e49d090fb02bf3535fe65148c900aad328b9c7579ebda5f",
+  "metadata": {
+    "python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "onnxruntime": "1.22.0",
+    "mujoco": "3.8.1",
+    "driver": "580.178.04",
+    "architecture": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "models": {
+      "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+      "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+      "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+    }
+  }
+}

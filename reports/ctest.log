@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /home/han/pyx/omnixtreme_deploy/build
+Test project /home/han/pyx/omnixtreme_deploy/build
+    Start 1: dds_state_guard
+1/1 Test #1: dds_state_guard ..................   Passed    0.24 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.24 sec

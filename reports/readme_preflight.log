@@ -1,0 +1,11 @@
+No DDS initialized. Read docs/SIM2REAL.md; use --arm only with operator safety conditions satisfied.
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+Official checkpoints: https://github.com/Perkins729/OmniXtreme.git @ 6f2716d1b1d1132d513d86beb2193f5b18f11fcd
+  base_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+    SHA256 b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2
+  residual_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+    SHA256 6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85
+  fk_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+    SHA256 16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef
+Model, target-machine parity, both DDS scenes, finite execution and watchdog qualifications match. This is not a physical-robot validation.

@@ -1,0 +1,131 @@
+{
+  "controller_exit": 0,
+  "completed": true,
+  "model": "official",
+  "viewer": true,
+  "metadata": {
+    "python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "onnxruntime": "1.22.0",
+    "mujoco": "3.8.1",
+    "driver": "580.178.04",
+    "architecture": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "models": {
+      "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+      "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+      "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+    }
+  },
+  "checkpoint_provenance": {
+    "verified": true,
+    "repository": "https://github.com/Perkins729/OmniXtreme.git",
+    "commit": "6f2716d1b1d1132d513d86beb2193f5b18f11fcd",
+    "checkpoints": {
+      "base_model": {
+        "file": "base_policy_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx",
+        "sha256": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+        "bytes": 101872427
+      },
+      "residual_model": {
+        "file": "residual_policy.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx",
+        "sha256": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85",
+        "bytes": 3555934
+      },
+      "fk_model": {
+        "file": "fk_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx",
+        "sha256": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+        "bytes": 40618
+      }
+    }
+  },
+  "full_official_motion_profile": false,
+  "qualification_scope": "low-dynamics deployment qualification",
+  "runtime_fingerprint": "3f65bc633fb94980eb7650b696bfe64aeaa967ff2445eac2c4f08a959a766976",
+  "motion_sha256": "15d41f34be88d9027b23a3902970cab366277394701db1ba168a03686504cef9",
+  "scene_sha256": "16c9fc835813e5b3dbe9d45b52b11d2f6ff65a45a3b15f685df0ecac225d14e2",
+  "config_sha256": "f313da272d350b45248bca3668805cdf1a70a5627d36056d69c1c173ca111bcd",
+  "noise_sha256": "afa2d940b25c838b4642c3940f970f4a527a1967f23a69412c53ef146ef23668",
+  "controller_sha256": "3d790d75ead407a36e49d090fb02bf3535fe65148c900aad328b9c7579ebda5f",
+  "expected_frames": 250,
+  "reference_joint_excursion_rad": 2.9802322387695312e-08,
+  "reference_tilt_z_min": 1.0,
+  "frames": 250,
+  "joint_tracking_rmse_rad": 0.055081382393836975,
+  "observed_joint_excursion_rad": 0.1841394305229187,
+  "latency_ms": {
+    "FK": {
+      "n": 250,
+      "mean": 0.7508659958839417,
+      "p95": 1.037148356437683,
+      "p99": 1.9501845836639404,
+      "max": 2.6759700775146484,
+      "over_20ms": 0
+    },
+    "Base": {
+      "n": 250,
+      "mean": 1.0634223222732544,
+      "p95": 1.1746371984481812,
+      "p99": 1.3694299459457397,
+      "max": 2.6742920875549316,
+      "over_20ms": 0
+    },
+    "Residual": {
+      "n": 250,
+      "mean": 0.08273832499980927,
+      "p95": 0.10367995500564575,
+      "p99": 0.1288658231496811,
+      "max": 0.21090400218963623,
+      "over_20ms": 0
+    },
+    "control_cycle": {
+      "n": 250,
+      "mean": 1.9077116250991821,
+      "p95": 2.2977993488311768,
+      "p99": 3.239529848098755,
+      "max": 4.0866570472717285,
+      "over_20ms": 0
+    }
+  },
+  "measured_50hz_compute_budget_pass": true,
+  "policy_start_period_ms": {
+    "n": 249,
+    "mean": 20.000256309547577,
+    "p95": 20.031616401672363,
+    "p99": 20.127077598571777,
+    "max": 20.244165062904358,
+    "over_20ms": 125
+  },
+  "observed_policy_hz": 49.999359234342776,
+  "online_targets_match_official_python": true,
+  "online_target_check": {
+    "target": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 8.344650268554688e-07,
+      "mean_abs": 8.308560239811413e-08,
+      "pass_": true
+    }
+  },
+  "dds_publish_cycle_ms": {
+    "n": 5001,
+    "mean": 0.05800396560687862,
+    "p95": 0.117751,
+    "p99": 0.134667,
+    "max": 1.67086,
+    "over_20ms": 0
+  },
+  "root_height_min": 0.779392,
+  "tilt_z_min": 0.999763,
+  "active_final_root_height": 0.780243,
+  "active_final_tilt_z": 0.999921,
+  "active_tracking_no_fall": true,
+  "physics_paused_after_control": true,
+  "passed": true
+}

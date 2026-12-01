@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "returncode": 2,
+  "message": "<unknown>:4: SyntaxWarning: invalid escape sequence '\\*'\n<unknown>:4: SyntaxWarning: invalid escape sequence '\\*'\nusage: run_sim2sim.py [-h] [--model {official,unitree}] [--config CONFIG]\n                      [--name NAME] [--drop-after DROP_AFTER] [--skip-replay]\n                      [--inject-stall-ms INJECT_STALL_MS] [--viewer]\n                      [--viewer-screenshot VIEWER_SCREENSHOT]\nrun_sim2sim.py: error: --viewer needs a desktop display. Use a local desktop or remote desktop terminal; plain SSH has no graphical display. Omit --viewer for headless execution.\n"
+}

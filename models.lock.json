@@ -1,0 +1,12 @@
+{
+  "models": {
+    "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+    "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+    "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+  },
+  "official_sources": {
+    "deploy_mujoco.py": "e4877d2ec664eefe0eba6d6446e6e0c82a4913056cbe483412cc5b7123494d26",
+    "residual_policy.py": "e55d5d91e4090f16d094d6a7a53d1ddfabf6c1717e7f09c1b46f42a6beb67b99",
+    "configs/config.yaml": "d22c874143a3c65d71bd21c93e1f1bbd52afe9bce1b88e670e8efdb70ef6176b"
+  }
+}

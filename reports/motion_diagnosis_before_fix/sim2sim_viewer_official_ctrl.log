@@ -1,0 +1,17 @@
+1796110423.600813 [42]  omni_ctrl: selected interface "lo" is not multicast-capable: disabling multicast
+[2026-12-01 15:33:44.225] [info] Policy directory: /home/han/pyx/omnixtreme_deploy/artifacts/policy
+[2026-12-01 15:33:44.356] [info] State_OmniXtreme: loading base model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+[2026-12-01 15:33:44.463] [info] State_OmniXtreme: base model ready in 0.107s
+[2026-12-01 15:33:44.463] [info] State_OmniXtreme: loading residual model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+[2026-12-01 15:33:44.467] [info] State_OmniXtreme: residual model ready in 0.005s
+[2026-12-01 15:33:44.467] [info] State_OmniXtreme: loading fk model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+[0;93m2026-12-01 15:33:44.476650396 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-01 15:33:44.476698222 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+[2026-12-01 15:33:44.479] [info] State_OmniXtreme: fk model ready in 0.012s
+[2026-12-01 15:33:44.479] [info] State_OmniXtreme: base model execution provider: CUDA
+[2026-12-01 15:33:44.479] [info] State_OmniXtreme: residual model execution provider: CUDA
+[2026-12-01 15:33:44.479] [info] State_OmniXtreme: fk model execution provider: CUDA
+READY: L2+Up -> FixStand (wait >=3 seconds); R1+X -> finite OmniXtreme; L2+B -> latched damping
+[2026-12-01 15:33:44.610] [info] FSM -> OmniXtreme
+[2026-12-01 15:33:49.610] [info] FSM -> Passive
+STOP status=COMPLETE

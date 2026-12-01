@@ -1,0 +1,48 @@
+# Downloaded dependencies, model/motion assets, and build products.
+/.venv/
+/build/
+/vendor/
+/artifacts/
+/dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated test reports are local by default. Publish only compact summaries
+# and the explicitly reviewed evidence referenced by the documentation.
+/reports/*
+!/reports/*.md
+!/reports/*.json
+/reports/environment.json
+!/reports/pytest.log
+!/reports/ctest.log
+!/reports/preflight.log
+!/reports/readme_preflight.log
+!/reports/validation.log
+!/reports/checkpoint_validation_first_attempt.log
+!/reports/raw/
+/reports/raw/*
+!/reports/raw/motion_diagnosis.png
+!/reports/raw/official_motion_inverted.png
+!/reports/raw/viewer_official.png
+!/reports/raw/viewer_unitree.png
+!/reports/raw/synthetic_bias_guard_rejection_ctrl.log
+!/reports/motion_diagnosis_before_fix/
+/reports/motion_diagnosis_before_fix/*
+!/reports/motion_diagnosis_before_fix/README.md
+!/reports/motion_diagnosis_before_fix/sim2sim_viewer_official.json
+!/reports/motion_diagnosis_before_fix/sim2sim_viewer_official_ctrl.log
+!/reports/motion_diagnosis_before_fix/sim2sim_viewer_official_sim.log
+
+# Generated experiment configurations; launch/validation scripts recreate these.
+/configs/sim_official_motion*.yaml
+/configs/parity_motion.yaml
+/configs/benchmark_hold.yaml
+/configs/smoke_*.yaml
+/configs/*.local.yaml

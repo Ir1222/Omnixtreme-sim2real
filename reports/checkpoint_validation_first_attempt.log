@@ -1,0 +1,1017 @@
+Official models, oracle sources and repository commit match pinned hashes
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+[2026-12-01 15:16:53.852] [info] Policy directory: /home/han/pyx/omnixtreme_deploy/artifacts/policy
+[2026-12-01 15:16:53.853] [info] State_OmniXtreme: loading base model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+[2026-12-01 15:16:54.081] [info] State_OmniXtreme: base model ready in 0.229s
+[2026-12-01 15:16:54.081] [info] State_OmniXtreme: loading residual model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+[2026-12-01 15:16:54.085] [info] State_OmniXtreme: residual model ready in 0.004s
+[2026-12-01 15:16:54.085] [info] State_OmniXtreme: loading fk model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+[2026-12-01 15:16:54.092] [info] State_OmniXtreme: fk model ready in 0.006s
+[2026-12-01 15:16:54.092] [warning] State_OmniXtreme: base model execution provider fallback to CPU
+[2026-12-01 15:16:54.092] [warning] State_OmniXtreme: residual model execution provider fallback to CPU
+[2026-12-01 15:16:54.092] [warning] State_OmniXtreme: fk model execution provider fallback to CPU
+Replayed 250 frames without DDS initialization
+{
+  "passed": true,
+  "checks": {
+    "real_obs": {
+      "shape": [
+        250,
+        90
+      ],
+      "max_abs": 0.000518798828125,
+      "mean_abs": 1.3251160453364719e-06,
+      "pass_": true
+    },
+    "command_obs": {
+      "shape": [
+        250,
+        64
+      ],
+      "max_abs": 5.21540641784668e-07,
+      "mean_abs": 8.413604923873663e-09,
+      "pass_": true
+    },
+    "history": {
+      "shape": [
+        250,
+        1350
+      ],
+      "max_abs": 0.000518798828125,
+      "mean_abs": 1.3184956060285913e-06,
+      "pass_": true
+    },
+    "fk_pos": {
+      "shape": [
+        250,
+        3
+      ],
+      "max_abs": 6.51925802230835e-09,
+      "mean_abs": 6.312353972859341e-10,
+      "pass_": true
+    },
+    "fk_rot": {
+      "shape": [
+        250,
+        4
+      ],
+      "max_abs": 1.7881393432617188e-07,
+      "mean_abs": 2.1919699833006234e-08,
+      "pass_": true
+    },
+    "base": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.000518798828125,
+      "mean_abs": 4.113938757654978e-06,
+      "pass_": true
+    },
+    "residual_obs": {
+      "shape": [
+        250,
+        183
+      ],
+      "max_abs": 0.000518798828125,
+      "mean_abs": 1.330289819634345e-06,
+      "pass_": true
+    },
+    "residual": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.00024700164794921875,
+      "mean_abs": 2.765377530522528e-06,
+      "pass_": true
+    },
+    "action": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.0004100799560546875,
+      "mean_abs": 4.265561528882245e-06,
+      "pass_": true
+    },
+    "scaled": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.00014448165893554688,
+      "mean_abs": 1.3453754945658147e-06,
+      "pass_": true
+    },
+    "target": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 5.996227264404297e-05,
+      "mean_abs": 5.119291017763317e-07,
+      "pass_": true
+    }
+  },
+  "latency_ms": {
+    "FK": {
+      "n": 250,
+      "mean": 0.14755834639072418,
+      "p95": 0.19925659894943237,
+      "p99": 0.2378254234790802,
+      "max": 0.3027929961681366,
+      "over_20ms": 0
+    },
+    "Base": {
+      "n": 250,
+      "mean": 18.945053100585938,
+      "p95": 21.640159606933594,
+      "p99": 26.547807693481445,
+      "max": 31.14262580871582,
+      "over_20ms": 69
+    },
+    "Residual": {
+      "n": 250,
+      "mean": 0.21655826270580292,
+      "p95": 0.3198932409286499,
+      "p99": 0.4516489505767822,
+      "max": 0.4867140054702759,
+      "over_20ms": 0
+    },
+    "control_cycle": {
+      "n": 250,
+      "mean": 19.317138671875,
+      "p95": 21.99051856994629,
+      "p99": 27.0061092376709,
+      "max": 31.76915740966797,
+      "over_20ms": 84
+    }
+  }
+}
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+[2026-12-01 15:17:02.494] [info] Policy directory: /home/han/pyx/omnixtreme_deploy/artifacts/policy
+[2026-12-01 15:17:02.606] [info] State_OmniXtreme: loading base model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+[2026-12-01 15:17:02.716] [info] State_OmniXtreme: base model ready in 0.110s
+[2026-12-01 15:17:02.717] [info] State_OmniXtreme: loading residual model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+[2026-12-01 15:17:02.722] [info] State_OmniXtreme: residual model ready in 0.005s
+[2026-12-01 15:17:02.722] [info] State_OmniXtreme: loading fk model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+[0;93m2026-12-01 15:17:02.730316456 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-01 15:17:02.730348406 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+[2026-12-01 15:17:02.733] [info] State_OmniXtreme: fk model ready in 0.011s
+[2026-12-01 15:17:02.733] [info] State_OmniXtreme: base model execution provider: CUDA
+[2026-12-01 15:17:02.733] [info] State_OmniXtreme: residual model execution provider: CUDA
+[2026-12-01 15:17:02.733] [info] State_OmniXtreme: fk model execution provider: CUDA
+Replayed 250 frames without DDS initialization
+{
+  "passed": true,
+  "checks": {
+    "real_obs": {
+      "shape": [
+        250,
+        90
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 1.4483473478321685e-06,
+      "pass_": true
+    },
+    "command_obs": {
+      "shape": [
+        250,
+        64
+      ],
+      "max_abs": 5.21540641784668e-07,
+      "mean_abs": 8.321421773871407e-09,
+      "pass_": true
+    },
+    "history": {
+      "shape": [
+        250,
+        1350
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 1.4447225566982524e-06,
+      "pass_": true
+    },
+    "fk_pos": {
+      "shape": [
+        250,
+        3
+      ],
+      "max_abs": 6.51925802230835e-09,
+      "mean_abs": 6.643046113197215e-10,
+      "pass_": true
+    },
+    "fk_rot": {
+      "shape": [
+        250,
+        4
+      ],
+      "max_abs": 1.7881393432617188e-07,
+      "mean_abs": 2.212325078687627e-08,
+      "pass_": true
+    },
+    "base": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 4.495681878324831e-06,
+      "pass_": true
+    },
+    "residual_obs": {
+      "shape": [
+        250,
+        183
+      ],
+      "max_abs": 0.0009098052978515625,
+      "mean_abs": 1.4247350463847397e-06,
+      "pass_": true
+    },
+    "residual": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.00042629241943359375,
+      "mean_abs": 2.7380128813092597e-06,
+      "pass_": true
+    },
+    "action": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.000705718994140625,
+      "mean_abs": 4.478866685531102e-06,
+      "pass_": true
+    },
+    "scaled": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.0002493858337402344,
+      "mean_abs": 1.4251941138354596e-06,
+      "pass_": true
+    },
+    "target": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 0.00010085105895996094,
+      "mean_abs": 5.250208232610021e-07,
+      "pass_": true
+    }
+  },
+  "latency_ms": {
+    "FK": {
+      "n": 250,
+      "mean": 0.44377055764198303,
+      "p95": 0.6101349592208862,
+      "p99": 1.7823591232299805,
+      "max": 3.01991605758667,
+      "over_20ms": 0
+    },
+    "Base": {
+      "n": 250,
+      "mean": 0.9637375473976135,
+      "p95": 1.066544771194458,
+      "p99": 1.604337215423584,
+      "max": 3.3532979488372803,
+      "over_20ms": 0
+    },
+    "Residual": {
+      "n": 250,
+      "mean": 0.06914544850587845,
+      "p95": 0.09630030393600464,
+      "p99": 0.17776712775230408,
+      "max": 0.27209600806236267,
+      "over_20ms": 0
+    },
+    "control_cycle": {
+      "n": 250,
+      "mean": 1.4814658164978027,
+      "p95": 1.8605047464370728,
+      "p99": 3.8108508586883545,
+      "max": 4.902639865875244,
+      "over_20ms": 0
+    }
+  }
+}
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+[2026-12-01 15:17:10.500] [info] Policy directory: /home/han/pyx/omnixtreme_deploy/artifacts/policy
+[2026-12-01 15:17:10.605] [info] State_OmniXtreme: loading base model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+[2026-12-01 15:17:10.714] [info] State_OmniXtreme: base model ready in 0.109s
+[2026-12-01 15:17:10.714] [info] State_OmniXtreme: loading residual model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+[2026-12-01 15:17:10.719] [info] State_OmniXtreme: residual model ready in 0.005s
+[2026-12-01 15:17:10.719] [info] State_OmniXtreme: loading fk model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+[0;93m2026-12-01 15:17:10.727927791 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-01 15:17:10.727960114 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+[2026-12-01 15:17:10.731] [info] State_OmniXtreme: fk model ready in 0.012s
+[2026-12-01 15:17:10.731] [info] State_OmniXtreme: base model execution provider: CUDA
+[2026-12-01 15:17:10.731] [info] State_OmniXtreme: residual model execution provider: CUDA
+[2026-12-01 15:17:10.731] [info] State_OmniXtreme: fk model execution provider: CUDA
+Replayed 1000 frames without DDS initialization
+{
+  "passed": true,
+  "checks": {
+    "real_obs": {
+      "shape": [
+        1000,
+        90
+      ],
+      "max_abs": 0.00014781951904296875,
+      "mean_abs": 4.06902444183288e-07,
+      "pass_": true
+    },
+    "command_obs": {
+      "shape": [
+        1000,
+        64
+      ],
+      "max_abs": 5.960464477539062e-07,
+      "mean_abs": 9.457020055947396e-09,
+      "pass_": true
+    },
+    "history": {
+      "shape": [
+        1000,
+        1350
+      ],
+      "max_abs": 0.00014781951904296875,
+      "mean_abs": 4.057503701915266e-07,
+      "pass_": true
+    },
+    "fk_pos": {
+      "shape": [
+        1000,
+        3
+      ],
+      "max_abs": 5.960464477539063e-08,
+      "mean_abs": 7.975710647478707e-10,
+      "pass_": true
+    },
+    "fk_rot": {
+      "shape": [
+        1000,
+        4
+      ],
+      "max_abs": 2.384185791015625e-07,
+      "mean_abs": 2.5204833775660518e-08,
+      "pass_": true
+    },
+    "base": {
+      "shape": [
+        1000,
+        29
+      ],
+      "max_abs": 0.00014781951904296875,
+      "mean_abs": 1.2630140417968505e-06,
+      "pass_": true
+    },
+    "residual_obs": {
+      "shape": [
+        1000,
+        183
+      ],
+      "max_abs": 0.00014781951904296875,
+      "mean_abs": 4.2065892102982616e-07,
+      "pass_": true
+    },
+    "residual": {
+      "shape": [
+        1000,
+        29
+      ],
+      "max_abs": 9.202957153320312e-05,
+      "mean_abs": 8.628909426988685e-07,
+      "pass_": true
+    },
+    "action": {
+      "shape": [
+        1000,
+        29
+      ],
+      "max_abs": 0.00013113021850585938,
+      "mean_abs": 1.3710324537896668e-06,
+      "pass_": true
+    },
+    "scaled": {
+      "shape": [
+        1000,
+        29
+      ],
+      "max_abs": 4.029273986816406e-05,
+      "mean_abs": 4.380418658911367e-07,
+      "pass_": true
+    },
+    "target": {
+      "shape": [
+        1000,
+        29
+      ],
+      "max_abs": 2.300739288330078e-05,
+      "mean_abs": 2.769594118490204e-07,
+      "pass_": true
+    }
+  },
+  "latency_ms": {
+    "FK": {
+      "n": 1000,
+      "mean": 0.40632668137550354,
+      "p95": 0.5810952186584473,
+      "p99": 0.8924694657325745,
+      "max": 2.1829190254211426,
+      "over_20ms": 0
+    },
+    "Base": {
+      "n": 1000,
+      "mean": 0.9383928775787354,
+      "p95": 1.0592622756958008,
+      "p99": 1.5547759532928467,
+      "max": 4.2008819580078125,
+      "over_20ms": 0
+    },
+    "Residual": {
+      "n": 1000,
+      "mean": 0.06599871814250946,
+      "p95": 0.09606263041496277,
+      "p99": 0.16646797955036163,
+      "max": 0.5074300169944763,
+      "over_20ms": 0
+    },
+    "control_cycle": {
+      "n": 1000,
+      "mean": 1.4153356552124023,
+      "p95": 1.7190648317337036,
+      "p99": 2.6476657390594482,
+      "max": 4.900632858276367,
+      "over_20ms": 0
+    }
+  }
+}
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+Official checkpoints: https://github.com/Perkins729/OmniXtreme.git @ 6f2716d1b1d1132d513d86beb2193f5b18f11fcd
+  base_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+    SHA256 b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2
+  residual_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+    SHA256 6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85
+  fk_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+    SHA256 16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef
+MuJoCo scene: official (does not select policy weights)
+Reference motion: /home/han/pyx/omnixtreme_deploy/artifacts/policy/exported/official_quiet.npz | 250 finite control steps at 50 Hz
+1796109434.798069 [42]  omni_ctrl: selected interface "lo" is not multicast-capable: disabling multicast
+[2026-12-01 15:17:15.417] [info] Policy directory: /home/han/pyx/omnixtreme_deploy/artifacts/policy
+[2026-12-01 15:17:15.530] [info] State_OmniXtreme: loading base model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+[2026-12-01 15:17:15.642] [info] State_OmniXtreme: base model ready in 0.112s
+[2026-12-01 15:17:15.642] [info] State_OmniXtreme: loading residual model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+[2026-12-01 15:17:15.649] [info] State_OmniXtreme: residual model ready in 0.007s
+[2026-12-01 15:17:15.649] [info] State_OmniXtreme: loading fk model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+[0;93m2026-12-01 15:17:15.657820883 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-01 15:17:15.657841867 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+[2026-12-01 15:17:15.660] [info] State_OmniXtreme: fk model ready in 0.011s
+[2026-12-01 15:17:15.660] [info] State_OmniXtreme: base model execution provider: CUDA
+[2026-12-01 15:17:15.660] [info] State_OmniXtreme: residual model execution provider: CUDA
+[2026-12-01 15:17:15.660] [info] State_OmniXtreme: fk model execution provider: CUDA
+READY: L2+Up -> FixStand (wait >=3 seconds); R1+X -> finite OmniXtreme; L2+B -> latched damping
+[2026-12-01 15:17:15.798] [info] FSM -> OmniXtreme
+[2026-12-01 15:17:20.799] [info] FSM -> Passive
+STOP status=COMPLETE
+
+{
+  "controller_exit": 0,
+  "completed": true,
+  "model": "official",
+  "viewer": false,
+  "metadata": {
+    "python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "onnxruntime": "1.22.0",
+    "mujoco": "3.8.1",
+    "driver": "580.178.04",
+    "architecture": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "models": {
+      "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+      "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+      "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+    }
+  },
+  "checkpoint_provenance": {
+    "verified": true,
+    "repository": "https://github.com/Perkins729/OmniXtreme.git",
+    "commit": "6f2716d1b1d1132d513d86beb2193f5b18f11fcd",
+    "checkpoints": {
+      "base_model": {
+        "file": "base_policy_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx",
+        "sha256": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+        "bytes": 101872427
+      },
+      "residual_model": {
+        "file": "residual_policy.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx",
+        "sha256": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85",
+        "bytes": 3555934
+      },
+      "fk_model": {
+        "file": "fk_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx",
+        "sha256": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+        "bytes": 40618
+      }
+    }
+  },
+  "runtime_fingerprint": "3f65bc633fb94980eb7650b696bfe64aeaa967ff2445eac2c4f08a959a766976",
+  "motion_sha256": "15d41f34be88d9027b23a3902970cab366277394701db1ba168a03686504cef9",
+  "scene_sha256": "16c9fc835813e5b3dbe9d45b52b11d2f6ff65a45a3b15f685df0ecac225d14e2",
+  "config_sha256": "f313da272d350b45248bca3668805cdf1a70a5627d36056d69c1c173ca111bcd",
+  "noise_sha256": "afa2d940b25c838b4642c3940f970f4a527a1967f23a69412c53ef146ef23668",
+  "controller_sha256": "b01cd3f0525d006f0dfe3b5b97b2929a37095ca1700744c18de8cb00bf7a2ba7",
+  "expected_frames": 250,
+  "frames": 250,
+  "latency_ms": {
+    "FK": {
+      "n": 250,
+      "mean": 0.7436623573303223,
+      "p95": 1.1670148372650146,
+      "p99": 1.4293993711471558,
+      "max": 2.535305976867676,
+      "over_20ms": 0
+    },
+    "Base": {
+      "n": 250,
+      "mean": 1.1052848100662231,
+      "p95": 1.3879286050796509,
+      "p99": 1.9690525531768799,
+      "max": 2.4193739891052246,
+      "over_20ms": 0
+    },
+    "Residual": {
+      "n": 250,
+      "mean": 0.08793875575065613,
+      "p95": 0.1298820525407791,
+      "p99": 0.1901618391275406,
+      "max": 0.2077929973602295,
+      "over_20ms": 0
+    },
+    "control_cycle": {
+      "n": 250,
+      "mean": 1.947561502456665,
+      "p95": 2.9547853469848633,
+      "p99": 3.3906054496765137,
+      "max": 4.081026077270508,
+      "over_20ms": 0
+    }
+  },
+  "measured_50hz_compute_budget_pass": true,
+  "policy_start_period_ms": {
+    "n": 249,
+    "mean": 20.000242144228466,
+    "p95": 20.016844844818117,
+    "p99": 20.073430347442628,
+    "max": 20.15152096748352,
+    "over_20ms": 123
+  },
+  "observed_policy_hz": 49.99939464675798,
+  "online_targets_match_official_python": true,
+  "online_target_check": {
+    "target": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 1.2814998626708984e-06,
+      "mean_abs": 9.398814171390768e-08,
+      "pass_": true
+    }
+  },
+  "dds_publish_cycle_ms": {
+    "n": 5002,
+    "mean": 0.04566528668532587,
+    "p95": 0.08324704999999999,
+    "p99": 0.11988720999999998,
+    "max": 1.56747,
+    "over_20ms": 0
+  },
+  "root_height_min": 0.779726,
+  "tilt_z_min": 0.999781,
+  "active_tracking_no_fall": true,
+  "passed": true
+}
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+Official checkpoints: https://github.com/Perkins729/OmniXtreme.git @ 6f2716d1b1d1132d513d86beb2193f5b18f11fcd
+  base_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+    SHA256 b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2
+  residual_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+    SHA256 6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85
+  fk_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+    SHA256 16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef
+MuJoCo scene: unitree (does not select policy weights)
+Reference motion: /home/han/pyx/omnixtreme_deploy/artifacts/policy/exported/official_quiet.npz | 250 finite control steps at 50 Hz
+1796109445.596798 [42]  omni_ctrl: selected interface "lo" is not multicast-capable: disabling multicast
+[2026-12-01 15:17:26.217] [info] Policy directory: /home/han/pyx/omnixtreme_deploy/artifacts/policy
+[2026-12-01 15:17:26.330] [info] State_OmniXtreme: loading base model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+[2026-12-01 15:17:26.443] [info] State_OmniXtreme: base model ready in 0.113s
+[2026-12-01 15:17:26.443] [info] State_OmniXtreme: loading residual model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+[2026-12-01 15:17:26.448] [info] State_OmniXtreme: residual model ready in 0.005s
+[2026-12-01 15:17:26.448] [info] State_OmniXtreme: loading fk model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+[0;93m2026-12-01 15:17:26.456839254 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-01 15:17:26.456863309 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+[2026-12-01 15:17:26.459] [info] State_OmniXtreme: fk model ready in 0.011s
+[2026-12-01 15:17:26.459] [info] State_OmniXtreme: base model execution provider: CUDA
+[2026-12-01 15:17:26.459] [info] State_OmniXtreme: residual model execution provider: CUDA
+[2026-12-01 15:17:26.459] [info] State_OmniXtreme: fk model execution provider: CUDA
+READY: L2+Up -> FixStand (wait >=3 seconds); R1+X -> finite OmniXtreme; L2+B -> latched damping
+[2026-12-01 15:17:26.590] [info] FSM -> OmniXtreme
+[2026-12-01 15:17:31.591] [info] FSM -> Passive
+STOP status=COMPLETE
+
+{
+  "controller_exit": 0,
+  "completed": true,
+  "model": "unitree",
+  "viewer": false,
+  "metadata": {
+    "python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "onnxruntime": "1.22.0",
+    "mujoco": "3.8.1",
+    "driver": "580.178.04",
+    "architecture": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "models": {
+      "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+      "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+      "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+    }
+  },
+  "checkpoint_provenance": {
+    "verified": true,
+    "repository": "https://github.com/Perkins729/OmniXtreme.git",
+    "commit": "6f2716d1b1d1132d513d86beb2193f5b18f11fcd",
+    "checkpoints": {
+      "base_model": {
+        "file": "base_policy_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx",
+        "sha256": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+        "bytes": 101872427
+      },
+      "residual_model": {
+        "file": "residual_policy.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx",
+        "sha256": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85",
+        "bytes": 3555934
+      },
+      "fk_model": {
+        "file": "fk_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx",
+        "sha256": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+        "bytes": 40618
+      }
+    }
+  },
+  "runtime_fingerprint": "3f65bc633fb94980eb7650b696bfe64aeaa967ff2445eac2c4f08a959a766976",
+  "motion_sha256": "15d41f34be88d9027b23a3902970cab366277394701db1ba168a03686504cef9",
+  "scene_sha256": "e254f11acce2ec6f6efa5bf9b15e288bbd0ca29aeeabb1e1d0fea92f65436bbf",
+  "config_sha256": "f313da272d350b45248bca3668805cdf1a70a5627d36056d69c1c173ca111bcd",
+  "noise_sha256": "afa2d940b25c838b4642c3940f970f4a527a1967f23a69412c53ef146ef23668",
+  "controller_sha256": "b01cd3f0525d006f0dfe3b5b97b2929a37095ca1700744c18de8cb00bf7a2ba7",
+  "expected_frames": 250,
+  "frames": 250,
+  "latency_ms": {
+    "FK": {
+      "n": 250,
+      "mean": 0.7943544983863831,
+      "p95": 1.1235527992248535,
+      "p99": 2.813849925994873,
+      "max": 5.438140869140625,
+      "over_20ms": 0
+    },
+    "Base": {
+      "n": 250,
+      "mean": 1.2069956064224243,
+      "p95": 2.210422992706299,
+      "p99": 3.4816088676452637,
+      "max": 5.67010498046875,
+      "over_20ms": 0
+    },
+    "Residual": {
+      "n": 250,
+      "mean": 0.10257748514413834,
+      "p95": 0.17223511636257172,
+      "p99": 0.2917196750640869,
+      "max": 1.73499596118927,
+      "over_20ms": 0
+    },
+    "control_cycle": {
+      "n": 250,
+      "mean": 2.1151013374328613,
+      "p95": 3.3969624042510986,
+      "p99": 5.99760103225708,
+      "max": 6.596510887145996,
+      "over_20ms": 0
+    }
+  },
+  "measured_50hz_compute_budget_pass": true,
+  "policy_start_period_ms": {
+    "n": 249,
+    "mean": 20.000252437878803,
+    "p95": 20.03091585636139,
+    "p99": 20.109667811393738,
+    "max": 20.198022961616516,
+    "over_20ms": 135
+  },
+  "observed_policy_hz": 49.999368913268505,
+  "online_targets_match_official_python": true,
+  "online_target_check": {
+    "target": {
+      "shape": [
+        250,
+        29
+      ],
+      "max_abs": 9.238719940185547e-07,
+      "mean_abs": 8.778796001251976e-08,
+      "pass_": true
+    }
+  },
+  "dds_publish_cycle_ms": {
+    "n": 5002,
+    "mean": 0.051645881047580965,
+    "p95": 0.11561205,
+    "p99": 0.14027385,
+    "max": 3.00621,
+    "over_20ms": 0
+  },
+  "root_height_min": 0.777064,
+  "tilt_z_min": 0.999675,
+  "active_tracking_no_fall": true,
+  "passed": true
+}
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+Official checkpoints: https://github.com/Perkins729/OmniXtreme.git @ 6f2716d1b1d1132d513d86beb2193f5b18f11fcd
+  base_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+    SHA256 b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2
+  residual_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+    SHA256 6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85
+  fk_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+    SHA256 16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef
+{
+  "frames": 250,
+  "model": "official",
+  "root_height_min": 0.7796595074693597,
+  "tilt_z_min": 0.9997514266492519,
+  "finite": true,
+  "no_fall": true,
+  "metadata": {
+    "python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "onnxruntime": "1.22.0",
+    "mujoco": "3.8.1",
+    "driver": "580.178.04",
+    "architecture": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "models": {
+      "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+      "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+      "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+    }
+  }
+}
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+Official checkpoints: https://github.com/Perkins729/OmniXtreme.git @ 6f2716d1b1d1132d513d86beb2193f5b18f11fcd
+  base_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+    SHA256 b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2
+  residual_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+    SHA256 6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85
+  fk_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+    SHA256 16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef
+{
+  "frames": 250,
+  "model": "unitree",
+  "root_height_min": 0.7774833247246102,
+  "tilt_z_min": 0.9995969666829233,
+  "finite": true,
+  "no_fall": true,
+  "metadata": {
+    "python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "onnxruntime": "1.22.0",
+    "mujoco": "3.8.1",
+    "driver": "580.178.04",
+    "architecture": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "models": {
+      "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+      "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+      "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+    }
+  }
+}
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+{
+  "synthetic": true,
+  "purpose": "finite 20 second timing benchmark, not the default motion",
+  "source_sha256": "15d41f34be88d9027b23a3902970cab366277394701db1ba168a03686504cef9",
+  "output_sha256": "98f805e133b1d75bad92dd822ac6cf1ba48820a280df98446d179b2a926d0307",
+  "frames": 1001,
+  "fps": 50,
+  "construction": "Repeat first reference pose, set reference velocities to zero; no loop playback"
+}
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+Official checkpoints: https://github.com/Perkins729/OmniXtreme.git @ 6f2716d1b1d1132d513d86beb2193f5b18f11fcd
+  base_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+    SHA256 b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2
+  residual_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+    SHA256 6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85
+  fk_model: /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+    SHA256 16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef
+MuJoCo scene: unitree (does not select policy weights)
+Reference motion: /home/han/pyx/omnixtreme_deploy/artifacts/policy/exported/quiet_hold_benchmark.npz | 1000 finite control steps at 50 Hz
+1796109463.724950 [42]  omni_ctrl: selected interface "lo" is not multicast-capable: disabling multicast
+[2026-12-01 15:17:44.344] [info] Policy directory: /home/han/pyx/omnixtreme_deploy/artifacts/policy
+[2026-12-01 15:17:44.458] [info] State_OmniXtreme: loading base model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx
+[2026-12-01 15:17:44.570] [info] State_OmniXtreme: base model ready in 0.112s
+[2026-12-01 15:17:44.570] [info] State_OmniXtreme: loading residual model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx
+[2026-12-01 15:17:44.576] [info] State_OmniXtreme: residual model ready in 0.005s
+[2026-12-01 15:17:44.576] [info] State_OmniXtreme: loading fk model /home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx
+[0;93m2026-12-01 15:17:44.584322511 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-01 15:17:44.584348821 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+[2026-12-01 15:17:44.587] [info] State_OmniXtreme: fk model ready in 0.011s
+[2026-12-01 15:17:44.587] [info] State_OmniXtreme: base model execution provider: CUDA
+[2026-12-01 15:17:44.587] [info] State_OmniXtreme: residual model execution provider: CUDA
+[2026-12-01 15:17:44.587] [info] State_OmniXtreme: fk model execution provider: CUDA
+READY: L2+Up -> FixStand (wait >=3 seconds); R1+X -> finite OmniXtreme; L2+B -> latched damping
+[2026-12-01 15:17:44.721] [info] FSM -> OmniXtreme
+[2026-12-01 15:18:04.722] [info] FSM -> Passive
+STOP status=COMPLETE
+
+{
+  "controller_exit": 0,
+  "completed": true,
+  "model": "unitree",
+  "viewer": false,
+  "metadata": {
+    "python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "onnxruntime": "1.22.0",
+    "mujoco": "3.8.1",
+    "driver": "580.178.04",
+    "architecture": "x86_64",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "models": {
+      "fk_trt.onnx": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+      "base_policy_trt.onnx": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+      "residual_policy.onnx": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85"
+    }
+  },
+  "checkpoint_provenance": {
+    "verified": true,
+    "repository": "https://github.com/Perkins729/OmniXtreme.git",
+    "commit": "6f2716d1b1d1132d513d86beb2193f5b18f11fcd",
+    "checkpoints": {
+      "base_model": {
+        "file": "base_policy_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/base_policy_trt.onnx",
+        "sha256": "b050772c0b49c813f457cdf21bb3e4f23a027e2e22c5279ab23423ea264007e2",
+        "bytes": 101872427
+      },
+      "residual_model": {
+        "file": "residual_policy.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/residual_policy.onnx",
+        "sha256": "6174205a430b84ec51d3f15e014907504a9ad0c38575535a509bc771ebbc1d85",
+        "bytes": 3555934
+      },
+      "fk_model": {
+        "file": "fk_trt.onnx",
+        "path": "/home/han/pyx/omnixtreme_deploy/vendor/OmniXtreme/policy/fk_trt.onnx",
+        "sha256": "16c1c04d431a15964db422180039c2d0fb688eeb246d0bdbc041de9a25d756ef",
+        "bytes": 40618
+      }
+    }
+  },
+  "runtime_fingerprint": "4fb24bab921fa782689cfb2b8d767fb484aa308c769d96458dadfb18d73b7e82",
+  "motion_sha256": "98f805e133b1d75bad92dd822ac6cf1ba48820a280df98446d179b2a926d0307",
+  "scene_sha256": "e254f11acce2ec6f6efa5bf9b15e288bbd0ca29aeeabb1e1d0fea92f65436bbf",
+  "config_sha256": "1ae7cdad50c36a78c2756737c7daf75c1a1f0ed5c98783ec450c2b1303b32cf9",
+  "noise_sha256": "afa2d940b25c838b4642c3940f970f4a527a1967f23a69412c53ef146ef23668",
+  "controller_sha256": "b01cd3f0525d006f0dfe3b5b97b2929a37095ca1700744c18de8cb00bf7a2ba7",
+  "expected_frames": 1000,
+  "frames": 1000,
+  "latency_ms": {
+    "FK": {
+      "n": 1000,
+      "mean": 0.7574740052223206,
+      "p95": 1.1791330575942993,
+      "p99": 1.9292848110198975,
+      "max": 2.8406150341033936,
+      "over_20ms": 0
+    },
+    "Base": {
+      "n": 1000,
+      "mean": 1.1148372888565063,
+      "p95": 1.6550904512405396,
+      "p99": 1.9634191989898682,
+      "max": 3.150908946990967,
+      "over_20ms": 0
+    },
+    "Residual": {
+      "n": 1000,
+      "mean": 0.08790643513202667,
+      "p95": 0.15695838630199432,
+      "p99": 0.189464271068573,
+      "max": 0.2606399953365326,
+      "over_20ms": 0
+    },
+    "control_cycle": {
+      "n": 1000,
+      "mean": 1.9704355001449585,
+      "p95": 3.0583574771881104,
+      "p99": 3.478929281234741,
+      "max": 4.9981818199157715,
+      "over_20ms": 0
+    }
+  },
+  "measured_50hz_compute_budget_pass": true,
+  "policy_start_period_ms": {
+    "n": 999,
+    "mean": 20.000059750822334,
+    "p95": 20.01968845129013,
+    "p99": 20.056500024795533,
+    "max": 20.53137195110321,
+    "over_20ms": 490
+  },
+  "observed_policy_hz": 49.99985062339043,
+  "online_targets_match_official_python": true,
+  "online_target_check": {
+    "target": {
+      "shape": [
+        1000,
+        29
+      ],
+      "max_abs": 1.1920928955078125e-06,
+      "mean_abs": 8.113338623161326e-08,
+      "pass_": true
+    }
+  },
+  "dds_publish_cycle_ms": {
+    "n": 20002,
+    "mean": 0.043862816118388166,
+    "p95": 0.08660055,
+    "p99": 0.11792679000000003,
+    "max": 1.47252,
+    "over_20ms": 0
+  },
+  "root_height_min": 0.775391,
+  "tilt_z_min": 0.999371,
+  "active_tracking_no_fall": true,
+  "passed": true
+}
+.....F...........                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_launcher_rejects_override_before_dds ___________________
+
+config = {'FSM': {'FixStand': {'kd': [6.3088, 6.3088, 2.5579, 6.3088, 1.8144, 1.8144, ...], 'kp': [99.0984, 99.0984, 40.1792, 9...ve': {'id': 1}}}, 'deployment': {'auto_start': False, 'connect_timeout_s': 5, 'dds_timeout_ms': 60, 'domain': 42, ...}}
+tmp_path = PosixPath('/tmp/pytest-of-han/pytest-43/test_launcher_rejects_override0')
+
+    def test_launcher_rejects_override_before_dds(config,tmp_path):
+        fake=tmp_path/'wrong.onnx';fake.write_bytes(b'wrong checkpoint')
+        config['FSM']['OmniXtreme']['base_model']=str(fake)
+        path=tmp_path/'config.yaml';path.write_text(yaml.safe_dump(config))
+        name='reject_checkpoint_'+tmp_path.name
+        r=subprocess.run([sys.executable,str(ROOT/'scripts/run_sim2sim.py'),'--config',str(path),'--name',name],
+            capture_output=True,text=True,timeout=20)
+>       assert r.returncode!=0 and 'does not point to the official repository checkpoint' in r.stderr
+E       AssertionError: assert (1 != 0 and 'does not point to the official repository checkpoint' in 'Error: mkl-service + Intel(R) MKL: MKL_THREADING_LAYER=INTEL is incompatible with libgomp.so.1 library.\n\tTry to import numpy first or set the threading layer accordingly. Set MKL_SERVICE_FORCE_INTEL to force it.\n')
+E        +  where 1 = CompletedProcess(args=['/home/han/pyx/omnixtreme_deploy/.venv/bin/python', '/home/han/pyx/omnixtreme_deploy/scripts/ru...rary.\n\tTry to import numpy first or set the threading layer accordingly. Set MKL_SERVICE_FORCE_INTEL to force it.\n').returncode
+E        +  and   'Error: mkl-service + Intel(R) MKL: MKL_THREADING_LAYER=INTEL is incompatible with libgomp.so.1 library.\n\tTry to import numpy first or set the threading layer accordingly. Set MKL_SERVICE_FORCE_INTEL to force it.\n' = CompletedProcess(args=['/home/han/pyx/omnixtreme_deploy/.venv/bin/python', '/home/han/pyx/omnixtreme_deploy/scripts/ru...rary.\n\tTry to import numpy first or set the threading layer accordingly. Set MKL_SERVICE_FORCE_INTEL to force it.\n').stderr
+
+tests/test_checkpoint_provenance.py:42: AssertionError
+=============================== warnings summary ===============================
+<unknown>:4
+<unknown>:4
+  <unknown>:4: SyntaxWarning: invalid escape sequence '\*'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_checkpoint_provenance.py::test_launcher_rejects_override_before_dds
+1 failed, 16 passed, 2 warnings in 8.87s
